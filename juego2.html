@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Verb To Be: 20 Question Challenge</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f4f7f6; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        #game-box { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; border-top: 8px solid #ff9500; max-width: 600px; width: 90%; }
+        .sentence { font-size: 1.6rem; margin-bottom: 30px; color: #2c3e50; min-height: 60px; }
+        .blank { color: #ff9500; text-decoration: underline; font-weight: bold; }
+        .btn-group { display: flex; gap: 15px; justify-content: center; }
+        button { padding: 15px 30px; font-size: 1.2rem; cursor: pointer; border: none; border-radius: 12px; background: #ff9500; color: white; transition: 0.2s; font-weight: bold; }
+        button:hover { background: #e68600; }
+        #feedback { margin-top: 20px; font-size: 1.2rem; min-height: 1.5em; font-weight: bold; }
+        #stats { display: flex; justify-content: space-around; margin-bottom: 20px; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div id="game-box">
+        <div id="stats">
+            <span id="progress">Pregunta: 1 / 20</span>
+            <span id="score">Puntos: 0</span>
+        </div>
+        <div class="sentence" id="sentence">Cargando...</div>
+        <div id="controls">
+            <div class="btn-group">
+                <button onclick="check('am')">AM</button>
+                <button onclick="check('is')">IS</button>
+                <button onclick="check('are')">ARE</button>
+            </div>
+        </div>
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "I ___ a good student.", a: "am" },
+            { q: "You ___ very kind.", a: "are" },
+            { q: "He ___ my brother.", a: "is" },
+            { q: "She ___ at the park.", a: "is" },
+            { q: "It ___ a beautiful day.", a: "is" },
+            { q: "We ___ ready to play.", a: "are" },
+            { q: "They ___ from Spain.", a: "are" },
+            { q: "The apple ___ red.", a: "is" },
+            { q: "The kids ___ outside.", a: "are" },
+            { q: "I ___ hungry now.", a: "am" },
+            { q: "My teacher ___ very smart.", a: "is" },
+            { q: "You and I ___ friends.", a: "are" },
+            { q: "The cat ___ on the sofa.", a: "is" },
+            { q: "My parents ___ at work.", a: "are" },
+            { q: "London ___ a big city.", a: "is" },
+            { q: "I ___ 10 years old.", a: "am" },
+            { q: "The books ___ on the table.", a: "are" },
+            { q: "She ___ a great doctor.", a: "is" },
+            { q: "We ___ very tired.", a: "are" },
+            { q: "The car ___ blue.", a: "is" }
+        ];
+
+        let current = 0;
+        let points = 0;
+
+        function showQ() {
+            if (current < questions.length) {
+                document.getElementById("progress").innerText = `Pregunta: ${current + 1} / 20`;
+                document.getElementById("sentence").innerHTML = questions[current].q.replace("___", "<span class='blank'>___</span>");
+                document.getElementById("feedback").innerText = "";
+            } else {
+                finishGame();
+            }
+        }
+
+        function check(ans) {
+            const fb = document.getElementById("feedback");
+            if(ans === questions[current].a) {
+                points += 10;
+                fb.innerText = "¡Correcto! +10 puntos ✅";
+                fb.style.color = "green";
+            } else {
+                fb.innerText = `Incorrecto ❌ (Era: ${questions[current].a.toUpperCase()})`;
+                fb.style.color = "red";
+                // No se suman puntos si falla
+            }
+            
+            document.getElementById("score").innerText = "Puntos: " + points;
+            
+            // Pasar a la siguiente pregunta automáticamente después de 1.5 segundos
+            setTimeout(() => {
+                current++;
+                showQ();
+            }, 1500);
+        }
+
+        function finishGame() {
+            document.getElementById("sentence").innerHTML = "¡Juego Terminado!";
+            document.getElementById("controls").innerHTML = `<h3>Tu puntaje final es: ${points} de 200</h3><button onclick="location.reload()">Reiniciar</button>`;
+            document.getElementById("feedback").innerText = points >= 140 ? "¡Excelente trabajo! 🏆" : "¡Sigue practicando! 📚";
+        }
+
+        showQ();
+    </script>
+</body>
+</html>
